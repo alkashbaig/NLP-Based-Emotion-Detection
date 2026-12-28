@@ -6,7 +6,7 @@ The model classifies text into six emotional categories: Sadness, Anger, Love, S
 
 ## 🚀 Live Demo
 
-**Try the application:** [Add your Streamlit App URL here]
+**Try the application:** https://nlp-based-emotion-detection-by-alkash.streamlit.app/
 
 ## 📊 Dataset
 
