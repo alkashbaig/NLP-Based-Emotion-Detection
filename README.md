@@ -1,49 +1,106 @@
 # 😊 NLP-Based Emotion Detection
 
-An NLP-based Machine Learning application that detects emotions from text using **TF-IDF Vectorization** and **Linear Support Vector Classification (LinearSVC)**.
+An end-to-end Natural Language Processing and Machine Learning project that identifies human emotions from text using TF-IDF vectorization and Linear Support Vector Classification (LinearSVC).
 
-The model classifies text into six different emotional categories.
+The model classifies text into six emotional categories: Sadness, Anger, Love, Surprise, Fear, and Joy.
 
-## 🎯 Emotions Detected
+## 🚀 Live Demo
 
-| Emotion | Description |
+**Try the application:** [Add your Streamlit App URL here]
+
+## 📊 Dataset
+
+This project uses the **Emotions Dataset for NLP** by Praveen Govi.
+
+- **Dataset:** [Emotions Dataset for NLP – Kaggle](https://www.kaggle.com/datasets/praveengovi/emotions-dataset-for-nlp)
+- **Format:** Text files separated by semicolons.
+- **Features:** Text and Emotion labels.
+- **Training samples:** 16,000
+- **Number of emotion classes:** 6
+
+### Dataset Structure
+
+The dataset contains three files:
+
+| File | Purpose |
 |---|---|
-| 😢 Sadness | Detects sadness-related expressions |
-| 😡 Anger | Identifies anger and frustration |
-| ❤️ Love | Recognizes affection and love |
-| 😲 Surprise | Identifies surprise and unexpected reactions |
-| 😨 Fear | Detects fear and anxiety-related expressions |
-| 😄 Joy | Recognizes happiness and excitement |
+| `train.txt` | Training data |
+| `test.txt` | Testing data |
+| `val.txt` | Validation data |
+
+### Emotion Categories
+
+| Encoded Label | Emotion |
+|---:|---|
+| 0 | Sadness |
+| 1 | Anger |
+| 2 | Love |
+| 3 | Surprise |
+| 4 | Fear |
+| 5 | Joy |
 
 ## 🛠️ Tech Stack
 
-- Python
-- Natural Language Processing (NLP)
-- Scikit-learn
-- TF-IDF Vectorizer
-- LinearSVC
-- Streamlit
-- Joblib
+- **Programming Language:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Data Visualization:** Matplotlib, Seaborn
+- **NLP:** NLTK
+- **Feature Extraction:** CountVectorizer, TF-IDF
+- **Machine Learning:** Scikit-learn
+- **Models:** Multinomial Naive Bayes, Logistic Regression, SVC, LinearSVC
+- **Deployment:** Streamlit
+- **Model Persistence:** Joblib
 
-## 🧠 Machine Learning Workflow
+## 🧹 Text Preprocessing
 
-1. Text preprocessing and cleaning
-2. Splitting data into training and testing sets
-3. Converting text into numerical features using TF-IDF
-4. Training a LinearSVC classification model
-5. Evaluating model performance
-6. Deploying the model using Streamlit
+The following preprocessing techniques were applied:
 
-## 📊 Model Performance
+1. Lowercase conversion
+2. Removal of punctuation
+3. Removal of numerical characters
+4. Removal of emojis and non-ASCII characters
+5. Removal of English stopwords
 
-| Metric | Result |
-|---|---|
-| Model | LinearSVC |
-| Feature Extraction | TF-IDF |
-| Test Accuracy | 89.19% |
-| Number of Classes | 6 |
+## 🧠 Model Development
 
-*Accuracy is based on the current test-set evaluation.*
+Multiple machine learning algorithms were experimented with:
+
+- Multinomial Naive Bayes
+- Logistic Regression
+- Support Vector Classifier (SVC)
+- Linear Support Vector Classifier (LinearSVC)
+
+### Feature Extraction
+
+Two approaches were explored:
+
+- Bag of Words (CountVectorizer)
+- TF-IDF (Term Frequency–Inverse Document Frequency)
+
+**Final Model:** LinearSVC with TF-IDF features.
+
+## 📈 Model Performance
+
+The final LinearSVC model achieved **89.19% test accuracy**.
+
+### Classification Results
+
+| Emotion | Precision | Recall | F1-score |
+|---|---:|---:|---:|
+| Sadness | 0.93 | 0.93 | 0.93 |
+| Anger | 0.89 | 0.88 | 0.88 |
+| Love | 0.83 | 0.74 | 0.78 |
+| Surprise | 0.88 | 0.70 | 0.78 |
+| Fear | 0.87 | 0.85 | 0.86 |
+| Joy | 0.89 | 0.94 | 0.91 |
+
+| Overall Metric | Score |
+|---|---:|
+| Accuracy | 89.19% |
+| Macro F1-score | 0.86 |
+| Weighted F1-score | 0.89 |
+
+*Evaluation was performed on 3,200 test samples.*
 
 ## 📂 Project Structure
 
@@ -51,14 +108,16 @@ The model classifies text into six different emotional categories.
 NLP-Based-Emotion-Detection/
 │
 ├── app.py
+├── emotion-detection-using-nlp.ipynb
 ├── emotion_model.pkl
 ├── tfidf_vectorizer.pkl
 ├── requirements.txt
 ├── README.md
-└── LICENSE
+├── LICENSE
+└── .gitignore
 ```
 
-## ⚙️ Installation & Usage
+## ⚙️ Installation and Usage
 
 ### 1. Clone the repository
 
@@ -72,27 +131,46 @@ git clone https://github.com/alkashbaig/NLP-Based-Emotion-Detection.git
 cd NLP-Based-Emotion-Detection
 ```
 
-### 3. Install dependencies
+### 3. Create a virtual environment (optional)
+
+```bash
+python -m venv .venv
+```
+
+Activate on macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the application
+### 5. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+The application will open at `http://localhost:8501`.
 
-## 🚀 Future Improvements
+## 📦 Saved Model Files
 
-- Improve classification performance across all six emotions.
-- Add prediction confidence scores using probability calibration.
-- Improve text preprocessing.
-- Enhance the Streamlit user interface.
-- Evaluate model performance using cross-validation.
+- `emotion_model.pkl`: Trained LinearSVC model.
+- `tfidf_vectorizer.pkl`: Fitted TF-IDF vectorizer.
+
+Both files are required to run the application.
+
+## 🔮 Future Improvements
+
+- Improve classification performance for Love and Surprise categories.
+- Perform hyperparameter optimization using cross-validation.
+- Add calibrated prediction confidence scores.
+- Improve text preprocessing and generalization.
+- Enhance the Streamlit interface.
 
 ## 👨‍💻 Author
 
@@ -101,8 +179,15 @@ The application will open in your browser.
 B.Tech – Electrical and Computer Engineering  
 Jamia Millia Islamia
 
-[GitHub](https://github.com/alkashbaig)
+- GitHub: [@alkashbaig](https://github.com/alkashbaig)
 
 ## 📜 License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgements
+
+- Dataset: [Praveen Govi – Emotions Dataset for NLP](https://www.kaggle.com/datasets/praveengovi/emotions-dataset-for-nlp)
+- Scikit-learn documentation
+- NLTK documentation
+- Streamlit documentation
