@@ -3,7 +3,7 @@ import streamlit as st
 import joblib
 
 # Load trained model and vectorizer
-model = joblib.load("sentiment_model.pkl")
+model = joblib.load("emotion_model.pkl")
 vectorizer = joblib.load("tfidf_vectorizer.pkl")
 
 # Emotion styling
