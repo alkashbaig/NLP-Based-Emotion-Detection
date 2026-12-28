@@ -2,18 +2,18 @@
 import streamlit as st
 import joblib
 
-# Load trained model and vectorizer
+# Load model and vectorizer
 model = joblib.load("emotion_model.pkl")
 vectorizer = joblib.load("tfidf_vectorizer.pkl")
 
-# Emotion styling
+# Emotion mapping
 emotions = {
-    "sadness": "😢",
-    "anger": "😡",
-    "love": "❤️",
-    "surprise": "😲",
-    "fear": "😨",
-    "joy": "😄"
+    0: ("Sadness", "😢"),
+    1: ("Anger", "😡"),
+    2: ("Love", "❤️"),
+    3: ("Surprise", "😲"),
+    4: ("Fear", "😨"),
+    5: ("Joy", "😄")
 }
 
 # Page configuration
@@ -23,20 +23,20 @@ st.set_page_config(
     layout="centered"
 )
 
-# Application title
-st.title("Emotion Detection System")
+# UI
+st.title("😊 Emotion Detection System")
 
 st.write(
     "Discover the emotion behind your text "
-    "using Machine Learning."
+    "using Natural Language Processing and Machine Learning."
 )
 
 st.divider()
 
-# User input
+# Input
 user_input = st.text_area(
     "Enter your text:",
-    placeholder="Write something here...",
+    placeholder="Example: I am feeling really happy today!",
     height=150
 )
 
@@ -48,22 +48,21 @@ if st.button("Detect Emotion", use_container_width=True):
         # TF-IDF transformation
         text_vector = vectorizer.transform([user_input])
 
-        # Predict emotion
-        prediction = model.predict(text_vector)[0]
+        # Prediction
+        prediction = int(model.predict(text_vector)[0])
 
-        emoji = emotions.get(str(prediction).lower(), "😊")
+        # Decode emotion
+        emotion, emoji = emotions[prediction]
 
         st.divider()
+
         st.subheader("Detected Emotion")
 
-        st.success(
-            f"{emoji} {str(prediction).capitalize()}"
-        )
+        st.success(f"{emoji} {emotion}")
 
     else:
-        st.warning("Please enter some text!")
+        st.warning("Please enter some text.")
 
 st.divider()
 
-st.caption("Powered by TF-IDF and LinearSVC")
-
+st.caption("Built with Python | TF-IDF | LinearSVC")
